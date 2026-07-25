@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dxw4uk7mxqkwj"]
+
+[ext_resource type="Script" uid="uid://db41pg7nuwdix" path="res://Scripts/MainMenu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://GUI/Themes/MainMenu.tres" id="1_theme"]
+
+[node name="MainMenu" type="Control" unique_id=1434258190]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("1_script")
+
+[node name="HeroTitleContainer" type="MarginContainer" parent="." unique_id=1047829162]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 80
+
+[node name="Title" type="Label" parent="HeroTitleContainer" unique_id=1048281546]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "SECTOR-4: TERMINAL"
+horizontal_alignment = 1
+
+[node name="MenuButtonsContainer" type="CenterContainer" parent="." unique_id=1950317878]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuButtonsContainer" unique_id=438902308]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="StartGame" type="Button" parent="MenuButtonsContainer/VBoxContainer" unique_id=525662654]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Start Game"
+
+[node name="Settings" type="Button" parent="MenuButtonsContainer/VBoxContainer" unique_id=537777203]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Settings"
+
+[node name="Quit" type="Button" parent="MenuButtonsContainer/VBoxContainer" unique_id=1394147712]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="MenuButtonsContainer/VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="MenuButtonsContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MenuButtonsContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

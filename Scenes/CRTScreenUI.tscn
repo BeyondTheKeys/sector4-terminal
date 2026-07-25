@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/CRTScreenUI.gd" id="1_7bmf8"]
+[ext_resource type="Shader" path="res://Shaders/CRT.gdshader" id="1_41bc1"]
+[ext_resource type="AudioStream" path="res://Audio/alert.ogg" id="3_5svsr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nsy51"]
+shader = ExtResource("1_41bc1")
+shader_parameter/scanline_count = 300.0
+shader_parameter/scanline_intensity = 0.25
+shader_parameter/warp_amount = 0.05
+shader_parameter/vignette_intensity = 0.4
+
+[node name="CRTScreenUI" type="Control" unique_id=1807518442]
+custom_minimum_size = Vector2(1024, 600)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7bmf8")
+
+[node name="Background" type="ColorRect" parent="." unique_id=363561963]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.08, 0.02, 1)
+
+[node name="TerminalText" type="Label" parent="." unique_id=1986103891]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 400.0
+offset_bottom = 80.0
+text = "US PRESIDENT DEFCON TERMINAL v1.0
+> WAITING FOR COMMAND..."
+
+[node name="TeletypeLabel" type="RichTextLabel" parent="." unique_id=1070617242]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -597.0
+offset_top = 120.0
+offset_right = -32.0
+offset_bottom = 350.0
+grow_horizontal = 0
+bbcode_enabled = true
+text = "Awaiting teletype telemetry... <"
+
+[node name="ChoiceContainer" type="VBoxContainer" parent="." unique_id=948123756]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -597.0
+offset_top = 360.0
+offset_right = -32.0
+offset_bottom = 470.0
+grow_horizontal = 0
+theme_override_constants/separation = 8
+
+[node name="ChoiceButtonA" type="Button" parent="ChoiceContainer" unique_id=129481923]
+layout_mode = 2
+text = "[ OPTION A ]"
+
+[node name="ChoiceButtonB" type="Button" parent="ChoiceContainer" unique_id=229481924]
+layout_mode = 2
+text = "[ OPTION B ]"
+
+[node name="PowerButton" type="Button" parent="." unique_id=1770124783]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 120.0
+offset_right = 232.0
+offset_bottom = 170.0
+text = "[ INITIALIZE ]"
+
+[node name="SystemSwitches" type="VBoxContainer" parent="." unique_id=832491234]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 190.0
+offset_right = 232.0
+offset_bottom = 320.0
+theme_override_constants/separation = 10
+
+[node name="CommsSwitch" type="CheckButton" parent="SystemSwitches" unique_id=412398471]
+layout_mode = 2
+text = "COMMS ARRAY"
+
+[node name="TelemetrySwitch" type="CheckButton" parent="SystemSwitches" unique_id=512948192]
+layout_mode = 2
+text = "TELEMETRY"
+
+[node name="GridSwitch" type="CheckButton" parent="SystemSwitches" unique_id=612948193]
+layout_mode = 2
+text = "GRID BRAVO"
+
+[node name="EmergencyButton" type="Button" parent="." unique_id=748291034]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = 80.0
+offset_right = 150.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+text = "EMERGENCY OVERRIDE"
+
+[node name="CRTOverlay" type="ColorRect" parent="." unique_id=1550716449]
+material = SubResource("ShaderMaterial_nsy51")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ClockLabel" type="Label" parent="." unique_id=1934737735]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+text = "T-MINUS 05:00"
+
+[node name="TeletypeSFX" type="AudioStreamPlayer" parent="." unique_id=512913824]
+stream = ExtResource("3_5svsr")
+bus = &"SFX"
+
+[connection signal="pressed" from="ChoiceContainer/ChoiceButtonA" to="." method="_on_choice_a_pressed"]
+[connection signal="pressed" from="ChoiceContainer/ChoiceButtonB" to="." method="_on_choice_b_pressed"]
+[connection signal="pressed" from="PowerButton" to="." method="_on_power_button_pressed"]
+[connection signal="toggled" from="SystemSwitches/CommsSwitch" to="." method="_on_comms_switch_toggled"]
+[connection signal="toggled" from="SystemSwitches/TelemetrySwitch" to="." method="_on_telemetry_switch_toggled"]
+[connection signal="toggled" from="SystemSwitches/GridSwitch" to="." method="_on_grid_switch_toggled"]
+[connection signal="pressed" from="EmergencyButton" to="." method="_on_emergency_button_pressed"]

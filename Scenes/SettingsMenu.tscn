@@ -1,0 +1,185 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://GUI/Themes/MainMenu.tres" id="1_bxjf0"]
+[ext_resource type="Script" path="res://Scripts/SettingsMenu.gd" id="2_bxjf0"]
+
+[node name="SettingsMenu" type="Control" unique_id=1434258190]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bxjf0")
+script = ExtResource("2_bxjf0")
+
+[node name="HeroTitleContainer" type="MarginContainer" parent="." unique_id=1047829162]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 140.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 40
+
+[node name="Title" type="Label" parent="HeroTitleContainer" unique_id=1048281546]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="MenuButtonsContainer" type="CenterContainer" parent="." unique_id=1950317878]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MenuButtonsContainer" unique_id=1522473634]
+custom_minimum_size = Vector2(450, 420)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuButtonsContainer/ScrollContainer" unique_id=438902308]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="AudioHeader" type="Label" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=707496520]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Audio"
+
+[node name="MasterBox" type="HBoxContainer" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=974302271]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/MasterBox" unique_id=966817861]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterSlider" type="HSlider" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/MasterBox" unique_id=1726745737]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicBox" type="HBoxContainer" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=944783242]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/MusicBox" unique_id=811356209]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/MusicBox" unique_id=929063468]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SFXBox" type="HBoxContainer" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=868420214]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/SFXBox" unique_id=264763569]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SFXSlider" type="HSlider" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/SFXBox" unique_id=1735902040]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="HSeparator" type="HSeparator" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=87218144]
+layout_mode = 2
+
+[node name="GraphicsHeader" type="Label" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=1539145790]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Graphics & Display"
+
+[node name="WindowModeBox" type="HBoxContainer" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=41973733]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/WindowModeBox" unique_id=319395224]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Display Mode"
+
+[node name="WindowModeButton" type="OptionButton" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/WindowModeBox" unique_id=1516506836]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VSyncBox" type="HBoxContainer" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=1611061767]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/VSyncBox" unique_id=1196396911]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "VSync"
+
+[node name="VSyncButton" type="OptionButton" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/VSyncBox" unique_id=1523417006]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MSAAOptionBox" type="HBoxContainer" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=947003495]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/MSAAOptionBox" unique_id=1070287166]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Anti-Aliasing"
+
+[node name="MSAAButton" type="OptionButton" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/MSAAOptionBox" unique_id=1981665533]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator2" type="HSeparator" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=1354166712]
+layout_mode = 2
+
+[node name="GameplayHeader" type="Label" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=1230205693]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Accessibility"
+
+[node name="ScreenshakeBox" type="HBoxContainer" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=222120618]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/ScreenshakeBox" unique_id=1980299915]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Screenshake"
+
+[node name="ScreenshakeSlider" type="HSlider" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer/ScreenshakeBox" unique_id=319140348]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Spacer" type="Control" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=613752746]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MenuButtonsContainer/ScrollContainer/VBoxContainer" unique_id=525662654]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Back"

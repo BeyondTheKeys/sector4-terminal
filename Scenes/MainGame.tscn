@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://okhpj4dsyo3j"]
+
+[ext_resource type="Script" uid="uid://cmyacyo4rrqen" path="res://Scripts/GameManager.gd" id="1_manager"]
+[ext_resource type="Script" uid="uid://bgshwgtlt5e84" path="res://Scripts/IntroController.gd" id="2_321ql"]
+[ext_resource type="PackedScene" path="res://Scenes/CRTScreenUI.tscn" id="2_crt_ui"]
+[ext_resource type="PackedScene" path="res://Scenes/PauseMenu.tscn" id="3_yprpe"]
+
+[sub_resource type="Environment" id="Environment_nsy51"]
+background_mode = 1
+background_color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.2
+glow_hdr_threshold = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yprpe"]
+albedo_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybmw1"]
+albedo_color = Color(0.5019608, 0.5019608, 0, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_screen"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_screen"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_screen")
+emission_enabled = true
+emission_energy_multiplier = 3.0
+emission_texture = SubResource("ViewportTexture_screen")
+uv1_scale = Vector3(-1, 1, 1)
+uv1_offset = Vector3(1, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_screen_col"]
+size = Vector3(1.2, 0.7, 0.1)
+
+[node name="MainGame" type="Node3D" unique_id=785646519]
+script = ExtResource("1_manager")
+
+[node name="IntroLayer" type="CanvasLayer" parent="." unique_id=173505223]
+process_mode = 3
+script = ExtResource("2_321ql")
+
+[node name="ColorRect" type="ColorRect" parent="IntroLayer" unique_id=569911657]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1919830394]
+environment = SubResource("Environment_nsy51")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=388816281]
+size = Vector2i(1024, 600)
+
+[node name="CRTScreenUI" parent="SubViewport" unique_id=1657787449 instance=ExtResource("2_crt_ui")]
+
+[node name="Room" type="Node3D" parent="." unique_id=827873830]
+
+[node name="Floor" type="CSGBox3D" parent="Room" unique_id=1384321986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+size = Vector3(10, 0.2, 10)
+material = SubResource("StandardMaterial3D_yprpe")
+
+[node name="BackWall" type="CSGBox3D" parent="Room" unique_id=1414492294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3)
+size = Vector3(10, 6, 0.2)
+material = SubResource("StandardMaterial3D_yprpe")
+
+[node name="LeftWall" type="CSGBox3D" parent="Room" unique_id=1251174950]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.0976863, 2, 0.078752995)
+size = Vector3(10, 6, 0.2)
+material = SubResource("StandardMaterial3D_yprpe")
+
+[node name="RightWall" type="CSGBox3D" parent="Room" unique_id=1203231230]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.0923824, 2, 0.078752995)
+size = Vector3(10, 6, 0.2)
+material = SubResource("StandardMaterial3D_yprpe")
+
+[node name="DeskBase" type="CSGBox3D" parent="Room" unique_id=923176111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2507813, -1.58844)
+size = Vector3(6, 1.3015625, 1.8231201)
+material = SubResource("StandardMaterial3D_ybmw1")
+
+[node name="DeskSlantedConsole" type="CSGBox3D" parent="Room" unique_id=1549605116]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0.7126994, -2.2956438)
+size = Vector3(6, 1.2, 0.6317383)
+material = SubResource("StandardMaterial3D_ybmw1")
+
+[node name="ConsoleScreen" type="Area3D" parent="Room/DeskSlantedConsole" unique_id=1517899515]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, -7.152562e-08, 0, 7.152562e-08, 1.2, 0, 0.049182057, 0.3464576)
+
+[node name="ScreenMesh" type="CSGBox3D" parent="Room/DeskSlantedConsole/ConsoleScreen" unique_id=560266254]
+transform = Transform3D(1, 0, 0, 0, 1, 5.9604645e-08, 0, -2.9802322e-08, 1, 0, 0, 0)
+size = Vector3(1.2, 0.7, 0.05)
+material = SubResource("StandardMaterial3D_screen")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/DeskSlantedConsole/ConsoleScreen" unique_id=296655386]
+shape = SubResource("BoxShape3D_screen_col")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1050277481]
+transform = Transform3D(0.965926, -0.0669873, 0.250101, 0, 0.965926, 0.258819, -0.258819, -0.250001, 0.933013, 0.8, 1.8, 1.8)
+current = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1479789431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.130086, 1.0955625)
+light_color = Color(0.9, 0.85, 0.7, 1)
+shadow_enabled = true
+omni_range = 8.0
+
+[node name="CanvasLayer" parent="." unique_id=701942334 instance=ExtResource("3_yprpe")]
+
+[connection signal="input_event" from="Room/DeskSlantedConsole/ConsoleScreen" to="." method="_on_screen_clicked"]

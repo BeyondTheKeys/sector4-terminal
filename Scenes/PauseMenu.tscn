@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://GUI/Themes/MainMenu.tres" id="1_5w4ur"]
+[ext_resource type="Script" path="res://Scripts/PauseMenu.gd" id="1_ey1tb"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=701942334]
+process_mode = 3
+script = ExtResource("1_ey1tb")
+
+[node name="MainMenu" type="Control" parent="." unique_id=1434258190]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_5w4ur")
+
+[node name="ColorRect" type="ColorRect" parent="MainMenu" unique_id=1293306272]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.49019608)
+
+[node name="HeroTitleContainer" type="MarginContainer" parent="MainMenu" unique_id=1047829162]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 80
+
+[node name="Title" type="Label" parent="MainMenu/HeroTitleContainer" unique_id=1048281546]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="MenuButtonsContainer" type="CenterContainer" parent="MainMenu" unique_id=1950317878]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/MenuButtonsContainer" unique_id=438902308]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Resume" type="Button" parent="MainMenu/MenuButtonsContainer/VBoxContainer" unique_id=525662654]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Resume"
+
+[node name="MainMenu" type="Button" parent="MainMenu/MenuButtonsContainer/VBoxContainer" unique_id=1394147712]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Main Menu"
+
+[connection signal="pressed" from="MainMenu/MenuButtonsContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MainMenu/MenuButtonsContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

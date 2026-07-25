@@ -1,0 +1,26 @@
+# Godot 4.x internal cache and import state
+.godot/
+
+# Godot 3.x cache (if using older projects)
+.import/
+
+# wakatime plugin
+/addons/godot_super-wakatime
+
+# Imported translation files
+*.translation
+
+# Export settings (may contain sensitive API keys or local export paths)
+export_presets.cfg
+
+# C# / Mono cache
+.mono/
+data_*/
+mono_crash.*.json
+
+# System / OS junk
+.DS_Store
+Thumbs.db
+
+# To make sure it does not commit the freaking MAN page for git DO NOT REMOVE
+ertions*
